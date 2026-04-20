@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workflow Consultants AI — Stop Missing Calls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0F1E2E;
+  --navy2:#162435;
+  --blue:#1E6FBA;
+  --blue-light:#2E85D4;
+  --blue-pale:#E8F2FB;
+  --orange:#1A7A4A;
+  --orange-light:#2A9A5A;
+  --cream:#F8F5F0;
+  --white:#FFFFFF;
+  --dark:#0A1520;
+  --muted:#5A7A96;
+  --border:#D4E4F0;
+  --green:#1A7A4A;
+  --green-light:#E8F5EE;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{background:var(--white);border-bottom:2px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--orange)}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--navy);letter-spacing:1px}
+.nav-logo span{color:var(--orange)}
+.nav-cta{background:var(--orange);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0.6rem 1.5rem;border:none;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.2s}
+.nav-cta:hover{background:var(--orange-light)}
+
+/* HERO */
+.hero{background:#EEF5FB;padding:5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(30,111,186,0.25) 0%, transparent 65%);pointer-events:none}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:1.5rem;display:block}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:900;line-height:0.95;color:var(--navy);margin-bottom:1.5rem;letter-spacing:-1px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-sub{font-size:1.1rem;font-weight:300;color:var(--muted);max-width:580px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-price{display:inline-flex;align-items:center;gap:2rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:1rem 2rem;margin-bottom:2.5rem}
+.price-item{text-align:center}
+.price-num{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;color:var(--navy);line-height:1;display:block}
+.price-label{font-size:0.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px;display:block}
+.price-divider{width:1px;height:50px;background:var(--border)}
+.btn-hero{background:var(--orange);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:1rem 2.5rem;border:none;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s}
+.btn-hero:hover{background:var(--orange-light);transform:translateY(-2px)}
+
+/* PAIN STRIP */
+.pain-strip{background:var(--blue);padding:1.5rem 2rem;text-align:center}
+.pain-strip p{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);letter-spacing:1px}
+.pain-strip span{color:var(--navy)}
+
+/* PROBLEM SECTION */
+.problem{padding:5rem 2rem;background:var(--white)}
+.section-inner{max-width:1060px;margin:0 auto}
+.section-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem;display:block}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.05;color:var(--navy);margin-bottom:1rem;letter-spacing:-0.5px}
+.section-lead{font-size:1rem;font-weight:300;color:var(--muted);max-width:580px;line-height:1.8;margin-bottom:3rem}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.problem-card{background:var(--cream);border:1px solid var(--border);border-top:4px solid var(--orange);border-radius:4px;padding:1.75rem}
+.problem-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:var(--orange);line-height:1;margin-bottom:0.5rem;opacity:0.3}
+.problem-title{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:0.75rem;letter-spacing:0.5px}
+.problem-body{font-size:0.9rem;color:var(--muted);line-height:1.75}
+
+/* HOW IT WORKS */
+.how{padding:5rem 2rem;background:#EEF5FB;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.how .section-title{color:var(--navy)}
+.how .section-lead{color:var(--muted)}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.step{padding:1.5rem 1rem;border-right:1px solid var(--border);position:relative}
+.step:last-child{border-right:none}
+.step-icon{width:44px;height:44px;background:var(--orange);border-radius:3px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem}
+.step-num{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem;display:block}
+.step-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem;letter-spacing:0.5px}
+.step-body{font-size:0.78rem;color:var(--muted);line-height:1.7}
+.step-time{font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-top:1rem;display:block}
+
+/* SCENARIO */
+.scenario{padding:5rem 2rem;background:var(--blue-pale);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.scenario-box{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:2.5rem;max-width:780px;margin:0 auto}
+.scenario-time{font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;display:block}
+.scenario-title{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:var(--navy);margin-bottom:1.5rem;line-height:1.1}
+.scenario-steps{display:flex;flex-direction:column;gap:1rem}
+.s-step{display:flex;gap:1rem;align-items:flex-start;padding:1rem;border-radius:4px;background:var(--cream)}
+.s-step-icon{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-step-icon.orange{background:var(--orange)}
+.s-step-icon.green{background:var(--green)}
+.s-step-text{font-size:0.92rem;color:var(--navy);line-height:1.7}
+.s-step-text strong{font-weight:600;color:var(--navy)}
+.s-step-sms{background:var(--navy);color:var(--white);border-radius:12px 12px 12px 3px;padding:0.75rem 1rem;font-size:0.85rem;line-height:1.6;margin-top:0.5rem;display:inline-block;max-width:320px}
+
+/* BENEFITS */
+.benefits{padding:5rem 2rem;background:var(--white)}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:3rem}
+.benefit{padding:1.5rem;border:1px solid var(--border);border-radius:4px;border-left:4px solid var(--blue)}
+.benefit-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem;letter-spacing:0.5px;text-transform:uppercase}
+.benefit-body{font-size:0.85rem;color:var(--muted);line-height:1.7}
+
+/* ROI */
+.roi{padding:5rem 2rem;background:var(--green-light);border-top:1px solid #C8EDD8;border-bottom:1px solid #C8EDD8}
+.roi-inner{max-width:1060px;margin:0 auto;text-align:center}
+.roi .section-title{color:var(--navy);margin-bottom:0.5rem}
+.roi .section-lead{color:rgba(255,255,255,0.5);margin:0 auto 3rem}
+.roi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-bottom:3rem}
+.roi-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2rem;text-align:center}
+.roi-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:var(--green);line-height:1;display:block;margin-bottom:0.5rem}
+.roi-label{font-size:0.75rem;font-weight:500;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.roi-statement{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.75rem;max-width:680px;margin:0 auto}
+.roi-statement p{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:600;color:var(--navy);line-height:1.5}
+.roi-statement span{color:var(--orange)}
+
+/* WHAT WE DO NOT DO */
+.nodisrupt{padding:5rem 2rem;background:var(--cream)}
+.nodisrupt-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.nd-col{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2rem}
+.nd-col-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:1.25rem;letter-spacing:1px;text-transform:uppercase}
+.nd-col-title.red{color:#C84B2F}
+.nd-col-title.green{color:var(--green)}
+.nd-item{display:flex;gap:0.75rem;margin-bottom:0.85rem;font-size:0.88rem;color:var(--muted);line-height:1.65;align-items:flex-start}
+.nd-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.nd-icon.x{background:#FEE2E2;color:#C84B2F}
+.nd-icon.check{background:var(--green-light);color:var(--green)}
+
+/* CTA */
+.cta-section{padding:6rem 2rem;background:var(--blue);text-align:center}
+.cta-section h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--white);margin-bottom:1rem;line-height:1;letter-spacing:-0.5px}
+.cta-section p{font-size:1rem;color:rgba(255,255,255,0.75);margin-bottom:2.5rem;font-weight:300;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.8}
+.btn-cta-white{background:var(--white);color:var(--orange);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:1.1rem 3rem;border:none;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;margin-right:1rem;margin-bottom:1rem}
+.btn-cta-white:hover{transform:translateY(-2px)}
+.btn-cta-outline{background:transparent;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:1.1rem 3rem;border:2px solid rgba(255,255,255,0.5);border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;margin-bottom:1rem}
+.cta-note{font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:1.5rem;letter-spacing:1px}
+
+/* FOOTER */
+footer{background:var(--navy);padding:2.5rem 2rem;text-align:center}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.3);line-height:1.8}
+footer strong{color:rgba(255,255,255,0.6);font-weight:500}
+
+@media(max-width:700px){
+  .steps-grid{grid-template-columns:1fr}
+  .step{border-right:none;border-bottom:1px solid var(--border)}
+  .nodisrupt-grid{grid-template-columns:1fr}
+  .hero-price{flex-direction:column;gap:1rem}
+  .price-divider{width:80px;height:1px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">WORKFLOW CONSULTANTS <span>AI</span></div>
+  <a href="mailto:paul@workflowconsultantsai.com" class="nav-cta">Get Started Today</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">Built for Trades Businesses — HVAC · Plumbing · Electrical · Roofing · Contracting</span>
+  <h1>Stop Missing Calls.<br><em>Stop Losing Money.</em></h1>
+  <p class="hero-sub">Every missed call is a job that goes to your competitor. We make sure that never happens — automatically, 24 hours a day, without you lifting a finger.</p>
+  <div class="hero-price">
+    <div class="price-item">
+      <span class="price-num">Live in 5 Days</span>
+      <span class="price-label">From Setup to Running</span>
+    </div>
+    <div class="price-divider"></div>
+    <div class="price-item">
+      <span class="price-num">24 / 7</span>
+      <span class="price-label">Always On</span>
+    </div>
+    <div class="price-divider"></div>
+    <div class="price-item">
+      <span class="price-num">Zero</span>
+      <span class="price-label">Change to Your Operations</span>
+    </div>
+  </div>
+  <a href="mailto:paul@workflowconsultantsai.com" class="btn-hero">See How It Works For My Business</a>
+</div>
+
+<!-- PAIN STRIP -->
+<div class="pain-strip">
+  <p>Most businesses see this system pay for itself <span>within the first 1 to 2 recovered jobs.</span></p>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem">
+  <div class="section-inner">
+    <span class="section-eyebrow">The Problem</span>
+    <h2 class="section-title">You are losing jobs<br>you do not even know about.</h2>
+    <p class="section-lead">Most trades businesses have no idea how many calls they miss every week. Those calls do not wait around — they move on to the next number on Google within minutes.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-num">01</div>
+        <div class="problem-title">The Phone Rings After Hours</div>
+        <div class="problem-body">A homeowner's AC quits at 7PM. They call your number. Nobody answers. They call your competitor. That job is gone — and you never knew it existed.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02</div>
+        <div class="problem-title">Your Team Is Out on Jobs</div>
+        <div class="problem-body">While your crew is on a job site calls are coming in. Some get answered. Many do not. Every unanswered call during business hours is a job going somewhere else.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03</div>
+        <div class="problem-title">Voicemail Does Not Work</div>
+        <div class="problem-body">Homeowners in an emergency do not leave voicemails and wait. They hang up and call the next number. By the time you call back the job is already booked with someone else.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how">
+  <div class="section-inner">
+    <span class="section-eyebrow">How It Works</span>
+    <h2 class="section-title" style="color:var(--navy)">Five steps.<br>Completely automatic.</h2>
+    <p class="section-lead" style="color:var(--muted);margin-bottom:3rem">You set up call forwarding once — takes 60 seconds. After that the system handles everything automatically. You just show up and do the jobs.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-icon">📞</div>
+        <span class="step-num">Step One</span>
+        <div class="step-title">Call Comes In</div>
+        <div class="step-body">A customer calls your business number — during the day, after hours, on weekends. Any time. The call forwards instantly to our system.</div>
+        <span class="step-time">Instant</span>
+      </div>
+      <div class="step">
+        <div class="step-icon">💬</div>
+        <span class="step-num">Step Two</span>
+        <div class="step-title">Instant Text Back</div>
+        <div class="step-body">Within seconds the caller receives a professional SMS from your business. They feel taken care of immediately and stop calling your competitor.</div>
+        <span class="step-time">Within 30 Seconds</span>
+      </div>
+      <div class="step">
+        <div class="step-icon">📋</div>
+        <span class="step-num">Step Three</span>
+        <div class="step-title">Lead Captured</div>
+        <div class="step-body">The caller's name, number and exact time they called is automatically saved. Nothing written down. Nothing forgotten. Every lead documented.</div>
+        <span class="step-time">Automatic</span>
+      </div>
+      <div class="step">
+        <div class="step-icon">🔄</div>
+        <span class="step-num">Step Four</span>
+        <div class="step-title">Follow Up Runs</div>
+        <div class="step-body">If the lead has not heard back the system follows up automatically. Another text. Another touchpoint. Keeps your business top of mind without you lifting a finger.</div>
+        <span class="step-time">Automatic</span>
+      </div>
+      <div class="step">
+        <div class="step-icon">🔔</div>
+        <span class="step-num">Step Five</span>
+        <div class="step-title">You Get Notified Instantly</div>
+        <div class="step-body">The moment a missed call is captured you receive an instant notification on your phone — the caller's name, number and time of call. You always know the moment a new lead comes in.</div>
+        <span class="step-time">Instant Alert</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENARIO -->
+<div class="scenario">
+  <div class="section-inner">
+    <span class="section-eyebrow">Real World Example</span>
+    <h2 class="section-title">Picture this in your business.</h2>
+    <p class="section-lead">It is 7PM. Your crew is done for the day. Here is what happens with our system running.</p>
+    <div class="scenario-box">
+      <span class="scenario-time">7:14 PM — Monday Evening</span>
+      <div class="scenario-title">A homeowner's AC just quit.<br>They call your number.</div>
+      <div class="scenario-steps">
+        <div class="s-step">
+          <div class="s-step-icon orange">1</div>
+          <div class="s-step-text"><strong>7:14:00 PM</strong> — Call comes into your business number. Your team is off for the evening.</div>
+        </div>
+        <div class="s-step">
+          <div class="s-step-icon orange">2</div>
+          <div class="s-step-text"><strong>7:14:28 PM</strong> — Homeowner receives an automatic text from your business number:
+            <div class="s-step-sms">Hi — this is [Your Company]. We just missed your call and we are on it. Someone will be in touch with you shortly. Thank you for calling!</div>
+          </div>
+        </div>
+        <div class="s-step">
+          <div class="s-step-icon orange">3</div>
+          <div class="s-step-text"><strong>7:14:29 PM</strong> — Lead automatically saved. Name, number, time of call — all documented. You receive an instant notification on your phone.</div>
+        </div>
+        <div class="s-step">
+          <div class="s-step-icon green">4</div>
+          <div class="s-step-text"><strong>Result</strong> — The homeowner is not calling your competitor. They are waiting for your call. You have a 2 to 4 hour window to call back and book the job. That is a job you would have lost completely before this system.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ROI CALLOUT -->
+<div style="background:var(--green);padding:2rem;text-align:center">
+  <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);letter-spacing:0.5px;max-width:700px;margin:0 auto">Most businesses tell us the system paid for itself completely within their first 1 to 2 recovered jobs — often in the <span style="color:#A8F0C6">first month.</span></p>
+</div>
+
+<!-- BENEFITS -->
+<div class="benefits">
+  <div class="section-inner">
+    <span class="section-eyebrow">What You Get</span>
+    <h2 class="section-title">Everything included.<br>Nothing extra.</h2>
+    <p class="section-lead">Everything is included — no hidden fees, no add-ons, no surprises. Most clients tell us the system paid for itself within the first month or two.</p>
+    <div class="benefits-grid">
+      <div class="benefit">
+        <div class="benefit-title">24/7 Missed Call Coverage</div>
+        <div class="benefit-body">The system runs around the clock. Every call — day, night, weekend, holiday — gets handled automatically.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Instant Text Back</div>
+        <div class="benefit-body">Every missed caller gets a professional SMS within 30 seconds. They stay with you instead of calling the next number.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Automatic Lead Capture</div>
+        <div class="benefit-body">Every caller's info is saved automatically. Nothing falls through the cracks. Every lead documented.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Automated Follow Up</div>
+        <div class="benefit-body">The system follows up on your behalf if you have not called back yet. Keeps leads warm without any manual effort.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Monthly Performance Report</div>
+        <div class="benefit-body">Every month you receive a report showing calls captured, leads generated and system performance. Full visibility into your ROI.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Your Own Dashboard</div>
+        <div class="benefit-body">Log in any time to see your leads, conversations and call history. Your data is always visible and always yours.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Dedicated Support</div>
+        <div class="benefit-body">A real person answers when you call. Not a ticket system. Not a chatbot. Not a call center. You get direct access to your dedicated support contact any time you need something.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">Live in Under One Week</div>
+        <div class="benefit-body">From payment to live system in five business days. No IT team. No complicated setup. You handle one 60 second task — we do everything else.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROI -->
+<div class="roi">
+  <div class="roi-inner">
+    <span class="section-eyebrow" style="display:block;margin-bottom:0.75rem;color:var(--green)">The Math Is Simple</span>
+    <h2 class="section-title" style="color:var(--navy);margin-bottom:0.5rem">Most clients pay for the entire year<br>in their first 1 to 2 recovered jobs.</h2>
+    <p class="section-lead" style="color:var(--muted)">Every HVAC service call is worth $300 to $1,500. The math works in your favor from day one.</p>
+    <div class="roi-grid">
+      <div class="roi-card">
+        <span class="roi-num">1–2</span>
+        <span class="roi-label">Jobs to Pay for the Entire Year</span>
+      </div>
+      <div class="roi-card">
+        <span class="roi-num">$300–$1,500</span>
+        <span class="roi-label">Value of One Recovered Service Call</span>
+      </div>
+      <div class="roi-card">
+        <span class="roi-num">30 Days</span>
+        <span class="roi-label">Average Time to See Full ROI</span>
+      </div>
+      <div class="roi-card">
+        <span class="roi-num">100%</span>
+        <span class="roi-label">Of Clients Recover Cost in Month 1 or 2</span>
+      </div>
+    </div>
+    <div class="roi-statement">
+      <p>The question is not whether you can afford this. <span>It is how much longer you can afford not to have it.</span></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ROI CALLOUT 2 -->
+<div style="background:var(--green-light);border-top:1px solid #C8EDD8;border-bottom:1px solid #C8EDD8;padding:1.5rem 2rem;text-align:center">
+  <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--green);letter-spacing:0.5px">One recovered job after hours covers months of the system. Every call captured after that is pure recovered revenue.</p>
+</div>
+
+<!-- WHAT WE DO NOT DO -->
+<div class="nodisrupt">
+  <div class="section-inner">
+    <span class="section-eyebrow">Built Alongside Your Business</span>
+    <h2 class="section-title">We never touch<br>your existing systems.</h2>
+    <p class="section-lead">This is not a software overhaul. We build alongside what you already have. Nothing changes. Nothing gets disrupted.</p>
+    <div class="nodisrupt-grid">
+      <div class="nd-col">
+        <div class="nd-col-title red">What we do NOT do</div>
+        <div class="nd-item"><span class="nd-icon x">✕</span>Access your existing business software</div>
+        <div class="nd-item"><span class="nd-icon x">✕</span>Require software installation on your devices</div>
+        <div class="nd-item"><span class="nd-icon x">✕</span>Change how your current phone system works</div>
+        <div class="nd-item"><span class="nd-icon x">✕</span>Require your team to learn anything new</div>
+        <div class="nd-item"><span class="nd-icon x">✕</span>Lock you into a long term contract</div>
+        <div class="nd-item"><span class="nd-icon x">✕</span>Require any long term commitment from you</div>
+      </div>
+      <div class="nd-col">
+        <div class="nd-col-title green">What we DO</div>
+        <div class="nd-item"><span class="nd-icon check">✓</span>Build a system that runs completely alongside what you have</div>
+        <div class="nd-item"><span class="nd-icon check">✓</span>Capture every missed call automatically in the background</div>
+        <div class="nd-item"><span class="nd-icon check">✓</span>Send follow up messages on your behalf without manual input</div>
+        <div class="nd-item"><span class="nd-icon check">✓</span>Give you full visibility into your leads any time you want</div>
+        <div class="nd-item"><span class="nd-icon check">✓</span>Send a monthly report showing every call captured and every lead generated</div>
+        <div class="nd-item"><span class="nd-icon check">✓</span>Provide dedicated support whenever you need an adjustment or have a question</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- COMPETITIVE ADVANTAGE -->
+<div style="background:var(--navy);padding:2.5rem 2rem;text-align:center">
+  <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;color:var(--white);letter-spacing:0.5px;max-width:680px;margin:0 auto;line-height:1.5">The trades businesses growing fastest right now are not working harder. <span style="color:#4EC98A">They are making sure nothing slips through.</span></p>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to stop losing jobs<br>you never knew about?</h2>
+  <p>Most businesses recover the full cost in their first 1 to 2 jobs. Setup takes less than a week and the system runs completely on its own from that point forward.</p>
+  <div>
+    <a href="mailto:paul@workflowconsultantsai.com" class="btn-cta-white">Get This Running For My Business</a>
+    <a href="https://calendly.com/paul-workflowconsultantsai/30min" target="_blank" class="btn-cta-outline">Book a Call First</a>
+  </div>
+  <div class="cta-note">Live in under one week · Cancel any time · No disruption to your existing business</div>
+</div>
+
+<footer>
+  <p><strong>Workflow Consultants AI</strong><br>
+  paul@workflowconsultantsai.com · workflowconsultantsai.com · Paul Gaudet, Founder<br>
+  Built exclusively for trades businesses — HVAC · Plumbing · Electrical · Roofing · Contracting</p>
+</footer>
+
+</body>
+</html>
